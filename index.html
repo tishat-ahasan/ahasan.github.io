@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md. Ahasanul Alam — Academic Portfolio</title>
+  <meta name="description" content="Academic portfolio of Md. Ahasanul Alam, Lecturer at the Department of Computer Science and Engineering, University of Dhaka." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #fafaf8;
+      --surface: #ffffff;
+      --surface-alt: #f3f2ee;
+      --border: rgba(0,0,0,0.10);
+      --border-md: rgba(0,0,0,0.18);
+      --text-primary: #1a1a18;
+      --text-secondary: #5a5a56;
+      --text-tertiary: #9a9a94;
+      --accent: #1a4f8a;
+      --accent-light: #e8f0fa;
+      --radius-md: 8px;
+      --radius-lg: 14px;
+      --radius-xl: 20px;
+      --max-w: 780px;
+      --sans: 'DM Sans', sans-serif;
+      --serif: 'DM Serif Display', serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111110;
+        --surface: #1c1c1a;
+        --surface-alt: #242422;
+        --border: rgba(255,255,255,0.10);
+        --border-md: rgba(255,255,255,0.18);
+        --text-primary: #f0efe8;
+        --text-secondary: #a8a8a0;
+        --text-tertiary: #606058;
+        --accent: #6aacf5;
+        --accent-light: #0e1e35;
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ─────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 0.5px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      font-family: var(--serif);
+      font-size: 1rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--text-primary);
+      transition: all 0.3s;
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      padding: 1rem 2rem 1.5rem;
+      border-bottom: 0.5px solid var(--border);
+      background: var(--bg);
+      gap: 1rem;
+    }
+
+    .mobile-menu a {
+      font-size: 15px;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    /* ── WRAPPER ─────────────────────────────────────────── */
+    .wrapper {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ── HERO ────────────────────────────────────────────── */
+    .hero {
+      padding: 4rem 0 3rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2.5rem;
+      align-items: flex-start;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-name {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--text-secondary);
+    }
+
+    .hero-title {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-top: 0.6rem;
+      line-height: 1.5;
+    }
+
+    .hero-title strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .hero-bio {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-top: 1rem;
+      max-width: 500px;
+      line-height: 1.7;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 0.5px solid var(--border-md);
+      display: block;
+    }
+
+    .avatar-fallback {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      border: 0.5px solid var(--border-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      color: var(--accent);
+      display: none;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 1.4rem;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border: 0.5px solid var(--border-md);
+      border-radius: 20px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      background: var(--surface);
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .social-pill:hover {
+      background: var(--surface-alt);
+      color: var(--text-primary);
+      border-color: var(--border-md);
+    }
+
+    .social-pill svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+    }
+
+    /* ── SECTION ─────────────────────────────────────────── */
+    section {
+      padding: 2.8rem 0;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    section:last-of-type { border-bottom: none; }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 1.4rem;
+    }
+
+    /* ── INTERESTS ───────────────────────────────────────── */
+    .interests-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .interest-tag {
+      font-size: 13px;
+      font-weight: 400;
+      padding: 7px 16px;
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .interest-tag:hover {
+      background: var(--surface-alt);
+      border-color: var(--border-md);
+    }
+
+    /* ── PUBLICATIONS ────────────────────────────────────── */
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .pub-card {
+      padding: 1.4rem 1.5rem;
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .pub-card:hover {
+      border-color: var(--border-md);
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    }
+
+    .pub-num {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--text-tertiary);
+      margin-bottom: 0.4rem;
+    }
+
+    .pub-title {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .pub-authors {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 0.6rem;
+    }
+
+    .pub-authors strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .pub-footer {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pub-venue {
+      font-size: 12px;
+      font-style: italic;
+      color: var(--text-secondary);
+    }
+
+    .pub-badge {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 9px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      color: var(--text-tertiary);
+    }
+
+    .pub-link {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border: 0.5px solid var(--border-md);
+      border-radius: 10px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s;
+    }
+
+    .pub-link:hover { background: var(--surface-alt); color: var(--text-primary); }
+
+    .pub-link svg {
+      width: 11px;
+      height: 11px;
+      stroke: currentColor;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    /* ── TIMELINE ────────────────────────────────────────── */
+    .timeline {
+      position: relative;
+      padding-left: 1.5rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 6px;
+      bottom: 6px;
+      width: 0.5px;
+      background: var(--border);
+    }
+
+    .tl-item {
+      position: relative;
+      padding-bottom: 1.8rem;
+    }
+
+    .tl-item:last-child { padding-bottom: 0; }
+
+    .tl-dot {
+      position: absolute;
+      left: -1.5rem;
+      top: 5px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 0.5px solid var(--border-md);
+      background: var(--surface);
+      z-index: 1;
+    }
+
+    .tl-dot.current {
+      background: var(--accent-light);
+      border-color: var(--accent);
+    }
+
+    .tl-role {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .tl-org {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .tl-date {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      margin-top: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    .current-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      background: var(--accent-light);
+      color: var(--accent);
+      border-radius: 10px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    /* ── EDUCATION ───────────────────────────────────────── */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .edu-card {
+      padding: 1.2rem 1.4rem;
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      transition: border-color 0.2s;
+    }
+
+    .edu-card:hover { border-color: var(--border-md); }
+
+    .edu-degree {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .edu-field {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .edu-inst {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      margin-top: 8px;
+    }
+
+    .edu-year {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      margin-top: 4px;
+    }
+
+    /* ── AWARD ───────────────────────────────────────────── */
+    .award-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 1.2rem 1.5rem;
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    .award-icon-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: #fef9e8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 20px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .award-icon-wrap { background: #2a2308; }
+    }
+
+    .award-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .award-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* ── CONTACT ─────────────────────────────────────────── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      transition: border-color 0.2s;
+    }
+
+    .contact-item:hover { border-color: var(--border-md); }
+
+    .contact-item.wide { grid-column: 1 / -1; }
+
+    .contact-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .contact-icon svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--text-secondary);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .contact-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 2px;
+    }
+
+    .contact-val {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .contact-val a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .contact-val a:hover { text-decoration: underline; }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    footer {
+      padding: 2rem 0;
+      text-align: center;
+    }
+
+    .footer-inner {
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    /* ── ANIMATIONS ──────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero        { animation: fadeUp 0.5s ease both; }
+    section      { animation: fadeUp 0.5s ease both; }
+    section:nth-of-type(2) { animation-delay: 0.05s; }
+    section:nth-of-type(3) { animation-delay: 0.10s; }
+    section:nth-of-type(4) { animation-delay: 0.15s; }
+    section:nth-of-type(5) { animation-delay: 0.20s; }
+    section:nth-of-type(6) { animation-delay: 0.25s; }
+    section:nth-of-type(7) { animation-delay: 0.30s; }
+
+    /* ── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .wrapper { padding: 0 1.25rem; }
+      .nav-inner { padding: 0 1.25rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero { grid-template-columns: 1fr; }
+      .avatar, .avatar-fallback { display: none !important; }
+      .edu-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-item.wide { grid-column: 1; }
+      .hero { padding: 2.5rem 0 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-brand">Md. Ahasanul Alam</a>
+      <ul class="nav-links">
+        <li><a href="#interests">Interests</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="hamburger" aria-label="Open menu" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#interests" onclick="closeMenu()">Interests</a>
+      <a href="#publications" onclick="closeMenu()">Publications</a>
+      <a href="#experience" onclick="closeMenu()">Experience</a>
+      <a href="#education" onclick="closeMenu()">Education</a>
+      <a href="#contact" onclick="closeMenu()">Contact</a>
+    </div>
+  </nav>
+
+  <div class="wrapper">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div>
+        <div class="hero-eyebrow">Academic Portfolio</div>
+        <h1 class="hero-name">Md. <em>Ahasanul</em> Alam</h1>
+        <p class="hero-title">
+          <strong>Lecturer</strong> · Department of Computer Science and Engineering<br>
+          University of Dhaka, Bangladesh
+        </p>
+        <p class="hero-bio">
+          Researcher working at the intersection of graph neural networks and multi-agent systems.
+          My work focuses on developing efficient algorithms for multi-agent path finding and
+          learning over relational data structures.
+        </p>
+        <div class="social-row">
+          <a class="social-pill" href="https://scholar.google.com/citations?user=DKLTfUEAAAAJ&hl=en" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0 0C6.477 24 2 18.627 2 12S6.477 0 12 0M5 3l7 5 7-5M5 3v6l7 5 7-6V3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Google Scholar
+          </a>
+          <a class="social-pill" href="https://orcid.org/0000-0002-8333-1459" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9 8h1m-1 8V9m3 7V9a3 3 0 0 1 6 0v7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            ORCID
+          </a>
+          <a class="social-pill" href="https://www.linkedin.com/in/ahasan04/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4m0-4v4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            LinkedIn
+          </a>
+          <a class="social-pill" href="mailto:ahasan@cse.du.ac.bd">
+            <svg viewBox="0 0 24 24" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Email Me
+          </a>
+          <a class="social-pill" href="https://www.du.ac.bd/faculty/faculty_details/CSE/83796" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            DU Profile
+          </a>
+        </div>
+      </div>
+      <div class="avatar-wrap">
+        <img
+          class="avatar"
+          src="https://ssl.du.ac.bd/fontView/assets/faculty_image/83796_Ahasan_photo.jpeg"
+          alt="Md. Ahasanul Alam"
+          onerror="this.style.display='none'; document.querySelector('.avatar-fallback').style.display='flex';"
+        />
+        <div class="avatar-fallback">AA</div>
+      </div>
+    </div>
+
+    <!-- INTERESTS -->
+    <section id="interests">
+      <div class="section-label">Research Interests</div>
+      <div class="interests-grid">
+        <span class="interest-tag">Graph Neural Networks</span>
+        <span class="interest-tag">Multi-Agent Path Finding</span>
+        <span class="interest-tag">Multi-Agent Systems</span>
+        <span class="interest-tag">Autonomous Agents</span>
+        <span class="interest-tag">Relational Learning</span>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section id="publications">
+      <div class="section-label">Publications</div>
+      <div class="pub-list">
+
+        <div class="pub-card">
+          <div class="pub-num">01 · Journal Article · 2025</div>
+          <div class="pub-title">Rel-HNN: Split Parallel Hypergraph Neural Network for Learning on Relational Databases</div>
+          <div class="pub-authors">
+            Md. Tanvir Alam, <strong>Md. Ahasanul Alam</strong>, Md Mahmudur Rahman, Md Mosaddek Khan
+          </div>
+          <div class="pub-footer">
+            <span class="pub-venue">Transactions on Machine Learning Research</span>
+            <span class="pub-badge">TMLR 2025 · ISSN 2835-8856</span>
+            <a class="pub-link" href="https://openreview.net/forum?id=L7VP7gxpVG" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6m4-3h6v6m-11 5L21 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              View Paper
+            </a>
+          </div>
+        </div>
+
+        <div class="pub-card">
+          <div class="pub-num">02 · Journal Article · 2025</div>
+          <div class="pub-title">Optimizing Node Selection in Search Based Multi-Agent Path Finding</div>
+          <div class="pub-authors">
+            <strong>Md. Ahasanul Alam</strong>, Shekhar Mahmud, Md. Mamun-or-Rashid, Md. Mosaddek Khan
+          </div>
+          <div class="pub-footer">
+            <span class="pub-venue">Autonomous Agents and Multi-Agent Systems, vol. 39, pp. 36</span>
+            <span class="pub-badge">Springer Nature 2025</span>
+            <a class="pub-link" href="https://doi.org/10.1007/s10458-025-09719-3" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6m4-3h6v6m-11 5L21 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              DOI
+            </a>
+            <a class="pub-link" href="https://link.springer.com/article/10.1007/s10458-025-09719-3" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6m4-3h6v6m-11 5L21 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Springer
+            </a>
+          </div>
+        </div>
+
+        <div class="pub-card">
+          <div class="pub-num">03 · Journal Article · 2022</div>
+          <div class="pub-title">An Adaptive Agent-Specific Sub-Optimal Bounding Approach for Multi-Agent Path Finding</div>
+          <div class="pub-authors">
+            Mustafizur Rahman, <strong>Md. Ahasanul Alam</strong>, Md. Mofijul Islam, Ismat Rahman, Md. Mosaddek Khan, Tariq Iqbal
+          </div>
+          <div class="pub-footer">
+            <span class="pub-venue">IEEE Access, vol. 10, pp. 22226–22237</span>
+            <span class="pub-badge">IEEE 2022 · ISSN 2169-3536</span>
+            <a class="pub-link" href="https://ieeexplore.ieee.org/document/9712279" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6m4-3h6v6m-11 5L21 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              IEEE Xplore
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-label">Experience</div>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-dot current"></div>
+          <div>
+            <div class="tl-role">
+              Lecturer
+              <span class="current-badge">Current</span>
+            </div>
+            <div class="tl-org">Department of Computer Science and Engineering, University of Dhaka</div>
+            <div class="tl-date">November 2025 – Present · Dhaka, Bangladesh</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div>
+            <div class="tl-role">Lecturer (Full-Time)</div>
+            <div class="tl-org">Department of Computer Science and Engineering, BRAC University</div>
+            <div class="tl-date">January 2023 – November 2025 · Dhaka, Bangladesh</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div>
+            <div class="tl-role">Research Assistant</div>
+            <div class="tl-org">Cognitive Agents and Interaction Lab (CAIL), University of Dhaka</div>
+            <div class="tl-date">November 2021 – December 2022 · Dhaka, Bangladesh</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="section-label">Education</div>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-degree">Master of Science</div>
+          <div class="edu-field">Computer Science &amp; Engineering</div>
+          <div class="edu-inst">University of Dhaka</div>
+          <div class="edu-year">Class of 2023</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-degree">Bachelor of Science</div>
+          <div class="edu-field">Computer Science &amp; Engineering</div>
+          <div class="edu-inst">University of Dhaka</div>
+          <div class="edu-year">Class of 2021</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 1rem;">
+        <div class="award-card">
+          <div class="award-icon-wrap">🏆</div>
+          <div>
+            <div class="award-title">ICT Innovation Scholarship in M.Sc</div>
+            <div class="award-sub">National Award · Bangladesh · 2023</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-label">Contact</div>
+      <div class="contact-grid">
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-val"><a href="mailto:ahasan@cse.du.ac.bd">ahasan@cse.du.ac.bd</a></div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.07 12a19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 3 1.18h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.09 9a16 16 0 0 0 6 6l1.18-1.18a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 21 16l.92.92z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-val">+880 1787-962658</div>
+          </div>
+        </div>
+
+        <div class="contact-item wide">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Address</div>
+            <div class="contact-val">Dept. of CSE, Faculty of Engineering &amp; Technology, University of Dhaka, Dhaka-1000, Bangladesh</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrapper">
+      <div class="footer-inner">
+        © <span id="yr"></span> Md. Ahasanul Alam · University of Dhaka
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open');
+    }
+  </script>
+
+</body>
+</html>
